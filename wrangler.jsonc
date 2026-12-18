@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "lukas-podracky-com",
+  "compatibility_date": "2026-12-16",
+  // Purely static site: serve Astro's build output, no Worker script or SSR adapter.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

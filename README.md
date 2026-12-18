@@ -1,6 +1,6 @@
 # lukas-podracky.com
 
-Hub for my apps and blog. Astro (static) + Tailwind v4, hosted on Cloudflare Pages.
+Hub for my apps and blog. Astro (static) + Tailwind v4, hosted on Cloudflare Workers (static assets).
 Visual rules: [`design.md`](design.md) — tokens are mirrored in `src/styles/global.css`.
 
 ## Run locally
@@ -31,8 +31,8 @@ npm run build      # outputs dist/
 | App cards (add/remove/status/link) | `src/data/apps.ts` |
 | Colors, fonts, radii | `src/styles/global.css` (keep `design.md` in sync) |
 
-## Deploy (Cloudflare Pages)
-Workers & Pages → Create → Pages → Connect to Git → `lukaspodracky/lukas-podracky.com`
-- Framework preset: **Astro** · Build command: `npm run build` · Output: `dist`
-- Env var: `NODE_VERSION = 24`
-- Custom domains: `lukas-podracky.com` and `www.lukas-podracky.com`
+## Deploy (Cloudflare Workers, static assets)
+Workers & Pages → `lukas-podracky-com`, connected to `lukaspodracky/lukas-podracky.com`
+- Build command: `npm run build` · Deploy command: `npx wrangler deploy`
+- `wrangler.jsonc` serves `dist/` as static files. Keep it: without it, Wrangler auto-configures an SSR adapter and the deploy fails.
+- Custom domains (Settings → Domains & Routes): `lukas-podracky.com` and `www.lukas-podracky.com`
