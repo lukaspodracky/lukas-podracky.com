@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import AppCard from "../components/AppCard.astro";
+import PostCard from "../components/PostCard.astro";
+import { apps } from "../data/apps";
+import { profile } from "../data/profile";
+import { getPosts } from "../lib/posts";
+
+const posts = await getPosts();
+const latest = posts.slice(0, 3);
+const live = apps.filter((a) => a.status === "live").length;
+---
+<Base>
+  <!-- Hero -->
+  <section class="grid items-center gap-10 md:grid-cols-12">
+    <div class="md:col-span-8">
+      {profile.tagline && <p class="badge mb-6">{profile.tagline}</p>}
+      <h1 class="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl">
+        {profile.headline}
+      </h1>
+      <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">{profile.intro}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#apps" class="btn-primary">See my apps</a>
+        <a href="/blog/" class="btn-secondary">Read the blog</a>
+      </div>
+    </div>
+    <!-- Avatar with gradient ring (TODO: drop a photo at public/avatar.jpg and swap the initials) -->
+    <div class="hidden justify-center md:col-span-4 md:flex">
+      <div class="brand-gradient rounded-full p-[3px]">
+        <div class="grid size-44 place-items-center rounded-full bg-surface font-display text-5xl font-extrabold tracking-[-0.03em] text-ink border-4 border-white">
+          LP
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section aria-label="At a glance" class="mt-16 grid grid-cols-3 gap-5">
+    {[
+      { n: apps.length, label: "Apps" },
+      { n: live, label: "Live now" },
+      { n: posts.length, label: "Posts" },
+    ].map((s) => (
+      <div class="card !p-5 sm:!p-6">
+        <div class="font-display text-3xl font-extrabold tabular-nums text-ink sm:text-4xl">{s.n}</div>
+        <div class="mt-1 text-sm text-muted">{s.label}</div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Apps -->
+  <section id="apps" class="mt-24 scroll-mt-28">
+    <h2 class="font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Things I've built</h2>
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-12">
+      {apps.map((app) => <AppCard app={app} />)}
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="mt-24">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Latest writing</h2>
+      <a href="/blog/" class="text-sm font-medium text-primary hover:text-primary-hover">All posts →</a>
+    </div>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {latest.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</Base>

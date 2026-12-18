@@ -1,0 +1,38 @@
+---
+const path = Astro.url.pathname;
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Apps", href: "/#apps" },
+  { label: "Blog", href: "/blog/" },
+];
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : href.startsWith("/blog") && path.startsWith("/blog");
+---
+<header class="sticky top-4 z-50 px-5 sm:px-8">
+  <nav
+    aria-label="Main"
+    class="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-border bg-white/85 px-3 py-2 shadow-[var(--shadow-nav)] backdrop-blur-md sm:px-4"
+  >
+    <a href="/" class="flex items-center gap-2 rounded-full pr-2 font-display font-bold tracking-[-0.02em]">
+      <span class="brand-gradient grid size-8 place-items-center rounded-full text-sm text-white" aria-hidden="true">l</span>
+      <span class="hidden sm:inline">lukas-podracky</span>
+    </a>
+    <ul class="flex items-center gap-1 text-sm font-medium">
+      {items.map((i) => (
+        <li>
+          <a
+            href={i.href}
+            aria-current={isActive(i.href) ? "page" : undefined}
+            class:list={[
+              "rounded-full px-3 py-2 transition-colors duration-200",
+              isActive(i.href) ? "bg-primary-soft text-primary-hover" : "text-muted hover:text-ink",
+            ]}
+          >{i.label}</a>
+        </li>
+      ))}
+      <li class="ml-1">
+        <a href="https://about.lukas-podracky.com" class="btn-primary whitespace-nowrap px-4 py-2 text-sm">About me</a>
+      </li>
+    </ul>
+  </nav>
+</header>

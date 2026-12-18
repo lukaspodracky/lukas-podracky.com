@@ -1,0 +1,38 @@
+---
+import Wordmark from "./Wordmark.astro";
+import { statusLabel, type App } from "../data/apps";
+interface Props { app: App }
+const { app } = Astro.props;
+const spans = { 4: "md:col-span-4", 6: "md:col-span-6", 8: "md:col-span-8", 12: "md:col-span-12" };
+const chip = {
+  live: "bg-emerald-50 text-emerald-700",
+  private: "bg-violet-accent/10 text-violet-accent",
+  building: "bg-amber-50 text-amber-800",
+}[app.status];
+const Tag = app.url ? "a" : "div";
+---
+<Tag
+  href={app.url}
+  class:list={[
+    "card group relative flex flex-col gap-4 overflow-hidden",
+    spans[app.span],
+    app.url && "card-interactive",
+  ]}
+>
+  <span class="brand-gradient absolute inset-x-0 top-0 h-0.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true"></span>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="badge">{app.host}</span>
+    <span class:list={["inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium", chip]}>
+      <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>{statusLabel[app.status]}
+    </span>
+  </div>
+  <h3 class="text-2xl">
+    {app.wordmark ? <Wordmark suffix={app.name} /> : <span class="font-display font-bold tracking-[-0.02em]">{app.name}</span>}
+  </h3>
+  <p class="max-w-[60ch] leading-relaxed text-muted">{app.description}</p>
+  {app.url && (
+    <span class="mt-auto inline-flex items-center gap-1 text-sm font-medium text-primary">
+      Open <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+    </span>
+  )}
+</Tag>
