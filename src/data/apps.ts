@@ -37,8 +37,7 @@ export const apps: App[] = [
     name: "research-po",
     wordmark: false,
     host: "research.lukas-podracky.com",
-    // Link is enabled once the password-protected deploy is live.
-    url: undefined,
+    url: "https://research.lukas-podracky.com",
     description: "A map of remote Product Owner roles across Europe.",
     status: "private",
     span: 6,

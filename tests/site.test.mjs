@@ -128,3 +128,9 @@ test("long words wrap and focus stays visible in high-contrast mode", () => {
   assert.match(source, /html \{[^}]*overflow-wrap: break-word/);
   assert.match(source, /:focus-visible \{[^}]*outline-hidden/);
 });
+
+test("home: the research-po card opens the app and is still marked as locked", () => {
+  const card = home.match(/<a [^>]*href="https:\/\/research\.lukas-podracky\.com"[^>]*>[\s\S]*?<\/a>/);
+  assert.ok(card, "no link");
+  assert.match(card[0], /Locked/);
+});
