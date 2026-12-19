@@ -39,7 +39,7 @@ export const apps: App[] = [
     host: "research.lukas-podracky.com",
     // Link is enabled once the password-protected deploy is live.
     url: undefined,
-    description: "A map of remote Product Owner roles across Europe, by pay.",
+    description: "A map of remote Product Owner roles across Europe.",
     status: "private",
     span: 6,
   },
