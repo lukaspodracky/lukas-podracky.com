@@ -4,10 +4,10 @@ import { formatDate } from "../lib/posts";
 interface Props { post: CollectionEntry<"blog"> }
 const { post } = Astro.props;
 ---
-<a href={`/blog/${post.id}/`} class="card card-interactive group flex flex-col gap-2 !p-6">
-  <time datetime={post.data.pubDate.toISOString()} class="font-mono text-xs font-medium tabular-nums text-muted">
+<a href={`/blog/${post.id}/`} class="card card-interactive flex flex-col gap-2 sm:p-6">
+  <time datetime={post.data.pubDate.toISOString()} class="font-mono text-label text-muted">
     {formatDate(post.data.pubDate)}{post.data.draft && " · draft"}
   </time>
-  <h3 class="font-display text-xl font-bold tracking-[-0.02em] group-hover:text-primary-hover">{post.data.title}</h3>
-  <p class="leading-relaxed text-muted">{post.data.description}</p>
+  <h3 class="font-display text-h3">{post.data.title}</h3>
+  <p class="text-muted">{post.data.description}</p>
 </a>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  /** For example "01 / Apps". */
+  eyebrow: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+const { eyebrow, title, href, linkLabel } = Astro.props;
+---
+<div class="flex items-end justify-between gap-4">
+  <div>
+    <p class="font-mono text-label text-link">{eyebrow}</p>
+    <h2 class="mt-2 font-display text-h2">{title}</h2>
+  </div>
+  {href && <a href={href} class="shrink-0 text-small text-link hover:underline">{linkLabel} <span aria-hidden="true">→</span></a>}
+</div>

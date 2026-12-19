@@ -2,4 +2,4 @@
 interface Props { suffix: string; class?: string }
 const { suffix, class: cls = "" } = Astro.props;
 ---
-<span class:list={["font-display font-bold tracking-[-0.02em]", cls]}><span class="text-ink">luk-</span><span class="text-primary">{suffix}</span></span>
+<span class:list={["font-display", cls]}><span class="text-ink">luk-</span><span class="text-link">{suffix}</span></span>

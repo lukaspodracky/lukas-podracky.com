@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  type: "tag" | "live" | "building" | "private";
+}
+const { type } = Astro.props;
+const styles = {
+  tag: "border-transparent bg-primary-soft text-primary-soft-ink",
+  live: "border-success-border bg-success-bg text-success-fg",
+  building: "border-warning-border bg-warning-bg text-warning-fg",
+  private: "border-border bg-surface-hover text-muted",
+};
+---
+<span class:list={["inline-flex items-center gap-2 rounded-pill border px-3 py-[3px] font-mono text-label", styles[type]]}>
+  {(type === "live" || type === "building") && <span class="size-1.5 rounded-pill bg-current" aria-hidden="true"></span>}
+  {type === "private" && <Icon name="lock" size={14} />}
+  <slot />
+</span>

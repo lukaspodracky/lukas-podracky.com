@@ -65,3 +65,21 @@ test("the browser tab icon is the lp mark and works on dark tabs", () => {
   assert.match(icon, /#F1F5FC/);
   assert.doesNotMatch(icon, /<text/);
 });
+
+test("home page has the approved sections and labels", () => {
+  for (const text of ["01 / Apps", "02 / Writing", "Locked"]) assert.ok(home.includes(text), text);
+  assert.doesNotMatch(home, /Password protected/);
+});
+
+test("pages use colour roles, not fixed colours", () => {
+  const fixed =
+    /\b(bg|text|border)-(white|slate|emerald|amber)\b|text-primary(-hover)?(?![-\w])|violet-accent|cyan-accent|prose-slate|#[0-9a-f]{6}\b/i;
+  const sources = [...files("src", ".astro"), ...files("src", ".css")].filter(
+    // The logo's own colours are part of the artwork.
+    (path) => !path.includes(join("styles", "luk")) && !path.endsWith("LogoMark.astro"),
+  );
+  for (const path of sources) {
+    const source = read(path).replace('name="theme-color" content="#FFFFFF"', "");
+    assert.equal(source.match(fixed)?.[0], undefined, path);
+  }
+});

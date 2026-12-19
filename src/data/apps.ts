@@ -56,6 +56,6 @@ export const apps: App[] = [
 
 export const statusLabel: Record<AppStatus, string> = {
   live: "Live",
-  private: "Password protected",
+  private: "Locked",
   building: "In progress",
 };
