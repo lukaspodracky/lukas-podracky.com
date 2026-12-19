@@ -1,7 +1,7 @@
 # lukas-podracky.com
 
 Hub for my apps and blog. Astro (static) + Tailwind v4, hosted on Cloudflare Workers (static assets).
-Visual rules: see [Design](#design). Light and dark follow the system, or the toggle in the header.
+Visual rules: see [`design.md`](design.md). Light and dark follow the system, or the toggle in the header.
 
 ## Run locally
 ```bash
@@ -30,16 +30,7 @@ npm test           # builds, then checks the pages
 |---|---|
 | Name, headline, intro, footer links | `src/data/profile.ts` |
 | App cards (add/remove/status/link) | `src/data/apps.ts` |
-| Colors, fonts, radii | The luk design system, see [Design](#design) |
-
-## Design
-The site follows the luk design system. Its manual, colours and Figma links live in the separate `luk-design-system` project. The older `design.md` in this folder is out of date.
-- `src/styles/luk/` is copied from there. Do not edit it here. To update it:
-  ```bash
-  python3 ../luk-design-system/scripts/sync_tokens.py src/styles/luk --tailwind
-  ```
-- Use roles such as `text-muted` or `bg-surface`, never fixed colours. `npm test` checks this.
-- Look at every change in light and dark.
+| Colors, fonts, radii | The luk design system, see [`design.md`](design.md) |
 
 ## Deploy (Cloudflare Workers, static assets)
 Workers & Pages → `lukas-podracky-com`, connected to `lukaspodracky/lukas-podracky.com`
