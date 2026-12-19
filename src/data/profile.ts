@@ -6,8 +6,8 @@ export const profile = {
   // 1–2 short sentences.
   intro:
     "I'm Lukas. I design and build tools for drawing, research and everyday work — and write about what I learn.",
-  // TODO: add your real role / location line, or set to "" to hide it.
-  tagline: "TODO: role · location",
+  // Role and location line. Empty hides it.
+  tagline: "",
   links: [
     { label: "About me", href: "https://about.lukas-podracky.com" },
     { label: "GitHub", href: "https://github.com/lukaspodracky" },
