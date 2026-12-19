@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Chip from "../../components/Chip.astro";
 import { getPosts, formatDate } from "../../lib/posts";
 
 export async function getStaticPaths() {
@@ -11,17 +12,17 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 <Base title={post.data.title} description={post.data.description} type="article">
-  <article class="mx-auto max-w-[68ch]">
-    <a href="/blog/" class="text-sm font-medium text-primary hover:text-primary-hover">← All posts</a>
+  <article class="mx-auto max-w-[65ch]">
+    <a href="/blog/" class="text-small text-link hover:underline">← All posts</a>
     <header class="mt-8">
       <div class="flex flex-wrap items-center gap-2">
-        <time datetime={post.data.pubDate.toISOString()} class="font-mono text-xs font-medium tabular-nums text-muted">{formatDate(post.data.pubDate)}</time>
-        {post.data.tags.map((t) => <span class="badge">{t}</span>)}
+        <time datetime={post.data.pubDate.toISOString()} class="font-mono text-label text-muted">{formatDate(post.data.pubDate)}</time>
+        {post.data.tags.map((t) => <Chip type="tag">{t}</Chip>)}
       </div>
-      <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{post.data.title}</h1>
-      <p class="mt-4 text-lg leading-relaxed text-muted">{post.data.description}</p>
+      <h1 class="mt-4 font-display text-hero">{post.data.title}</h1>
+      <p class="mt-4 text-lead text-muted">{post.data.description}</p>
     </header>
-    <div class="prose prose-slate mt-10 max-w-none prose-headings:font-display prose-headings:tracking-[-0.02em] prose-headings:text-ink prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-pre:rounded-inner prose-img:rounded-inner">
+    <div class="prose prose-luk mt-10 max-w-none">
       <Content />
     </div>
   </article>

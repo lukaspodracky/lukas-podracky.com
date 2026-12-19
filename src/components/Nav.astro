@@ -13,14 +13,14 @@ const items = [
 const isActive = (href: string) =>
   href === "/" ? path === "/" : href.startsWith("/blog") && path.startsWith("/blog");
 const link = (href: string) => [
-  "rounded-pill text-small transition-colors duration-200",
+  "rounded-pill text-small",
   isActive(href) ? "bg-primary-soft text-primary-soft-ink" : "text-muted hover:text-ink",
 ];
 ---
 <header class="sticky top-4 z-50 px-5 sm:px-8">
   <nav
     aria-label="Main"
-    class="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-pill border border-border bg-raised/85 px-3 py-2 shadow-nav backdrop-blur-md sm:px-4"
+    class="mx-auto flex max-w-[960px] items-center justify-between gap-2 rounded-pill border border-border bg-raised/85 px-3 py-2 shadow-nav backdrop-blur-md sm:px-4"
   >
     <a href="/" aria-label="lukas-podracky, home" class="flex items-center gap-1 rounded-pill pr-2 font-display font-bold tracking-[-0.02em]">
       <LogoMark size={36} id="nav" />
@@ -30,7 +30,7 @@ const link = (href: string) => [
       <ul class="hidden items-center gap-1 sm:flex">
         {items.map((i) => (
           <li>
-            <a href={i.href} aria-current={isActive(i.href) ? "page" : undefined} class:list={["block px-3 py-2", link(i.href)]}>{i.label}</a>
+            <a href={i.href} aria-current={isActive(i.href) ? "page" : undefined} class:list={["block px-3 py-2 transition-colors duration-200", link(i.href)]}>{i.label}</a>
           </li>
         ))}
         <li><a href={about} class="btn-primary min-h-9 px-4 text-small whitespace-nowrap">About me</a></li>

@@ -18,7 +18,7 @@
 
 @layer base {
   html {
-    @apply bg-canvas font-sans text-ink antialiased;
+    @apply bg-canvas font-sans text-body text-ink antialiased;
     scroll-behavior: smooth;
   }
   body {
@@ -54,7 +54,64 @@
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-pill border border-border-strong bg-canvas px-6 font-medium text-ink transition-colors duration-200 hover:bg-primary-soft;
 }
 
-/* TODO(Task 4/5): replaced by Chip */
-@utility badge {
-  @apply inline-flex items-center rounded-pill bg-primary-soft px-3 py-1 font-mono text-label text-primary-soft-ink;
+/* Articles. Use together with `prose`. */
+@utility prose-luk {
+  --tw-prose-body: var(--luk-ink);
+  --tw-prose-headings: var(--luk-ink);
+  --tw-prose-lead: var(--luk-muted);
+  --tw-prose-links: var(--luk-link);
+  --tw-prose-bold: var(--luk-ink);
+  --tw-prose-counters: var(--luk-muted);
+  --tw-prose-bullets: var(--luk-border-strong);
+  --tw-prose-hr: var(--luk-border);
+  --tw-prose-quotes: var(--luk-ink);
+  --tw-prose-quote-borders: var(--luk-primary);
+  --tw-prose-captions: var(--luk-muted);
+  --tw-prose-code: var(--luk-ink);
+  --tw-prose-pre-code: var(--luk-ink);
+  --tw-prose-pre-bg: var(--luk-surface);
+  --tw-prose-th-borders: var(--luk-border-strong);
+  --tw-prose-td-borders: var(--luk-border);
+  overflow-wrap: break-word;
+
+  & :is(h1, h2, h3, h4) {
+    font-family: var(--luk-font-display);
+    letter-spacing: -0.02em;
+  }
+  & blockquote {
+    border-inline-start-width: 3px;
+    font-style: normal;
+  }
+  & img {
+    border-radius: var(--luk-radius-inner);
+  }
+  & code {
+    font-family: var(--luk-font-mono);
+    font-weight: 500;
+  }
+  & :not(pre) > code {
+    border-radius: var(--luk-radius-small);
+    background: var(--luk-surface-hover);
+    padding: 0.15em 0.4em;
+  }
+  & :not(pre) > code::before,
+  & :not(pre) > code::after {
+    content: none;
+  }
+  & pre {
+    border: 1px solid var(--luk-border);
+    border-radius: var(--luk-radius-inner);
+    overflow-x: auto;
+  }
+  /* Code colours come as two sets of variables, see astro.config.mjs. */
+  & pre span {
+    color: var(--shiki-light);
+    @variant dark {
+      color: var(--shiki-dark);
+    }
+  }
+  & table {
+    display: block;
+    overflow-x: auto;
+  }
 }

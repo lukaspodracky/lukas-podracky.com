@@ -83,3 +83,9 @@ test("pages use colour roles, not fixed colours", () => {
     assert.equal(source.match(fixed)?.[0], undefined, path);
   }
 });
+
+test("articles use the design system's text style", () => {
+  const articles = pages.filter(([path]) => path.startsWith(join("dist", "blog")) && path !== join("dist", "blog", "index.html"));
+  assert.ok(articles.length > 0);
+  for (const [path, html] of articles) assert.match(html, /prose-luk/, path);
+});
