@@ -1,13 +1,14 @@
 # lukas-podracky.com
 
 Hub for my apps and blog. Astro (static) + Tailwind v4, hosted on Cloudflare Workers (static assets).
-Visual rules: [`design.md`](design.md) — tokens are mirrored in `src/styles/global.css`.
+Visual rules: [`design.md`](design.md). Light and dark follow the system, or the toggle in the header.
 
 ## Run locally
 ```bash
 npm install
 npm run dev        # http://localhost:4321 (drafts visible)
 npm run build      # outputs dist/
+npm test           # builds, then checks the pages
 ```
 
 ## Write a blog post
@@ -29,7 +30,7 @@ npm run build      # outputs dist/
 |---|---|
 | Name, headline, intro, footer links | `src/data/profile.ts` |
 | App cards (add/remove/status/link) | `src/data/apps.ts` |
-| Colors, fonts, radii | `src/styles/global.css` (keep `design.md` in sync) |
+| Colors, fonts, radii | The luk design system, see `design.md` |
 
 ## Deploy (Cloudflare Workers, static assets)
 Workers & Pages → `lukas-podracky-com`, connected to `lukaspodracky/lukas-podracky.com`
