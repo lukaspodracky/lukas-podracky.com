@@ -1,0 +1,20 @@
+---
+// The lp mark from luk-design-system/logos. The "l" uses the ink colour, so it works in both themes.
+interface Props {
+  size: number;
+  /** Prefix for the gradient ids. Use a different one for each mark on a page. */
+  id: string;
+}
+const { size, id } = Astro.props;
+---
+<svg viewBox="172 172 680 680" width={size} height={size} aria-hidden="true" class="shrink-0">
+  <defs>
+    <linearGradient id={`${id}-p`} gradientUnits="userSpaceOnUse" x1="498.8" y1="373.3" x2="715.3" y2="635.1"><stop stop-color="#00C8FF"/><stop offset=".5" stop-color="#0066FF"/><stop offset="1" stop-color="#5B2ECC"/></linearGradient>
+    <linearGradient id={`${id}-left`} gradientUnits="userSpaceOnUse" x1="528.7" y1="563.1" x2="425.4" y2="695.3"><stop stop-color="#259BFA"/><stop offset="1" stop-color="#62CFFA"/></linearGradient>
+    <linearGradient id={`${id}-right`} gradientUnits="userSpaceOnUse" x1="547.1" y1="556.2" x2="523" y2="660.9"><stop stop-color="#1780F8"/><stop offset="1" stop-color="#5586F1"/></linearGradient>
+  </defs>
+  <path class="fill-ink" d="M218.9 227.2a48 48 0 0 1 96 0V532C314.9 576.9 352.5 613.3 399 613.3Q411 613.3 422 611.2V702.7Q411 704 399 704C299.6 704 218.9 628 218.9 532Z"/>
+  <path fill={`url(#${id}-p)`} fill-rule="evenodd" d="M421.5 512a191.8 192 0 1 1 90.5 163.2V799.6a45.2 45.2 0 0 1-90.5 0ZM512 512a101.4 101.4 0 1 0 202.8 0a101.4 101.4 0 1 0-202.8 0Z"/>
+  <path fill={`url(#${id}-left)`} d="M421.5 611.3A113 101.3 0 0 0 512 512V670.6A208 208 0 0 1 421.5 702.8Z"/>
+  <path fill={`url(#${id}-right)`} d="M512 512V670.6A208 208 0 0 0 574.6 605.7A101.4 101.4 0 0 1 512 512Z"/>
+</svg>

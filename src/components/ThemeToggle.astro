@@ -1,0 +1,14 @@
+---
+// Shows the theme you will switch to. The click is handled by styles/luk/theme.js.
+import Icon from "./Icon.astro";
+---
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Switch theme"
+  class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-pill border border-border text-ink transition-colors duration-200 hover:bg-surface-hover"
+>
+  <Icon name="moon" class="dark:hidden" />
+  <Icon name="sun" class="hidden dark:block" />
+</button>
+<noscript><style>[data-theme-toggle] { display: none !important; }</style></noscript>

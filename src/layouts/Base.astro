@@ -28,17 +28,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="theme-color" content="#FFFFFF" />
   </head>
   <body class="min-h-dvh">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-raised focus:px-4 focus:py-2">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-raised focus:px-4 focus:py-2">Skip to content</a>
     <Nav />
     <main id="main" class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
       <slot />
     </main>
-    <footer class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t border-border px-5 py-8 text-sm text-muted sm:px-8">
-      <span>© {new Date().getFullYear()} {profile.name}</span>
-      <ul class="flex flex-wrap gap-4">
-        {profile.links.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
-        <li><a href="/rss.xml" class="hover:text-ink">RSS</a></li>
-      </ul>
+    <footer class="mx-auto max-w-5xl px-5 sm:px-8">
+      <div class="flex flex-col gap-4 border-t border-border py-8 text-small text-muted sm:flex-row sm:items-center sm:justify-between">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <ul class="flex flex-wrap gap-4">
+          {profile.links.map((l) => <li><a href={l.href} class="transition-colors duration-200 hover:text-ink">{l.label}</a></li>)}
+          <li><a href="/rss.xml" class="transition-colors duration-200 hover:text-ink">RSS</a></li>
+        </ul>
+      </div>
     </footer>
   </body>
 </html>
