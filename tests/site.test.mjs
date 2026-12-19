@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { runInNewContext } from "node:vm";
 
 const root = join(import.meta.dirname, "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -88,4 +89,42 @@ test("articles use the design system's text style", () => {
   const articles = pages.filter(([path]) => path.startsWith(join("dist", "blog")) && path !== join("dist", "blog", "index.html"));
   assert.ok(articles.length > 0);
   for (const [path, html] of articles) assert.match(html, /prose-luk/, path);
+});
+
+// Runs the real theme script with a minimal stand-in for the browser.
+function runTheme(saved) {
+  const store = { "luk-theme": saved };
+  const on = {};
+  const listen = (type, run) => (on[type] = run);
+  const root = { dataset: {} };
+  const window = {
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    localStorage: { getItem: (key) => store[key] ?? null, setItem: (key, value) => (store[key] = value) },
+    getComputedStyle: () => ({ getPropertyValue: () => "#000000" }),
+    document: { documentElement: root, querySelector: () => null, querySelectorAll: () => [], addEventListener: listen },
+    addEventListener: listen,
+  };
+  runInNewContext(read("src/styles/luk/theme.js"), window);
+  return { store, on, root };
+}
+
+test("a page brought back by the Back button takes the newly chosen theme", () => {
+  const page = runTheme("light");
+  assert.equal(page.root.dataset.theme, "light");
+  page.store["luk-theme"] = "dark";
+  page.on.pageshow?.({ persisted: true });
+  assert.equal(page.root.dataset.theme, "dark");
+});
+
+test("other open tabs follow a newly chosen theme", () => {
+  const page = runTheme("light");
+  page.store["luk-theme"] = "dark";
+  page.on.storage?.({ key: "luk-theme" });
+  assert.equal(page.root.dataset.theme, "dark");
+});
+
+test("long words wrap and focus stays visible in high-contrast mode", () => {
+  const source = read("src/styles/global.css");
+  assert.match(source, /html \{[^}]*overflow-wrap: break-word/);
+  assert.match(source, /:focus-visible \{[^}]*outline-hidden/);
 });

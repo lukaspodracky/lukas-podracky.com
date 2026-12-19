@@ -30,11 +30,21 @@
       button.setAttribute("aria-label", `Switch to ${next} theme`);
   };
 
-  const saved = read();
-  if (saved) root.dataset.theme = saved;
+  const load = () => {
+    const saved = read();
+    if (saved) root.dataset.theme = saved;
+  };
+  load();
 
   document.addEventListener("DOMContentLoaded", update);
   system.addEventListener("change", update);
+  // The theme may have changed on another page: after the Back button, or in another tab.
+  const reload = () => {
+    load();
+    update();
+  };
+  addEventListener("pageshow", (event) => event.persisted && reload());
+  addEventListener("storage", (event) => event.key === KEY && reload());
   document.addEventListener("click", (event) => {
     if (!event.target.closest("[data-theme-toggle]")) return;
     const next = current() === "dark" ? "light" : "dark";
