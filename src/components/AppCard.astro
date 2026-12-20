@@ -21,7 +21,9 @@ const Tag = app.url ? "a" : "div";
     <Chip type="tag">{app.host}</Chip>
     <Chip type={app.status}>{statusLabel[app.status]}</Chip>
   </div>
-  <h3 class="font-display text-h3">
+  <h3 class="flex items-center gap-3 font-display text-h3">
+    {/* The negative margin keeps the title row as high as on cards without a logo. */}
+    {app.logo && <img src={app.logo} alt="" width="40" height="40" class="-my-1.5 size-10 shrink-0" />}
     {app.wordmark ? <Wordmark suffix={app.name} /> : app.name}
   </h3>
   <p class="max-w-[60ch] text-muted">{app.description}</p>

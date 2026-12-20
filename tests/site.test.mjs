@@ -162,3 +162,10 @@ test("home: the weather card opens the app and is marked as live", () => {
   assert.match(card[0], /Weather Data Analysis/);
   assert.match(card[0], /Live/);
 });
+
+test("home: luk-draw and luk-ai show their logo, the other cards have none", () => {
+  const logos = [...home.matchAll(/<img [^>]*src="(\/logos\/[^"]+)"[^>]*>\s*<span[^>]*><span[^>]*>luk-<\/span><span[^>]*>(\w+)</g)];
+  assert.deepEqual(logos.map((m) => [m[1], m[2]]), [["/logos/luk-draw.webp", "draw"], ["/logos/luk-ai.webp", "ai"]]);
+  assert.equal(home.match(/\/logos\//g).length, 2);
+  for (const [, src] of logos) assert.ok(readFileSync(join(root, "dist", src)).length > 0, src);
+});

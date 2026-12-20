@@ -5,6 +5,8 @@ export interface App {
   /** Wordmark suffix after "luk-" — or a full name when `wordmark` is false. */
   name: string;
   wordmark: boolean;
+  /** The app's symbol, shown left of the name (square, from public/logos). */
+  logo?: string;
   /** Shown as the mono badge. */
   host: string;
   url?: string;
@@ -18,6 +20,7 @@ export const apps: App[] = [
   {
     name: "draw",
     wordmark: true,
+    logo: "/logos/luk-draw.webp",
     host: "draw.lukas-podracky.com",
     url: "https://draw.lukas-podracky.com",
     description: "A hand-drawn whiteboard for sketching ideas fast.",
@@ -45,6 +48,7 @@ export const apps: App[] = [
   {
     name: "ai",
     wordmark: true,
+    logo: "/logos/luk-ai.webp",
     host: "android app",
     url: undefined, // TODO: Play Store or project link
     description: "My personal AI assistant for Android.",
