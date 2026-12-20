@@ -11,12 +11,6 @@ import { getPosts } from "../lib/posts";
 
 const posts = await getPosts();
 const latest = posts.slice(0, 3);
-const live = apps.filter((a) => a.status === "live").length;
-const stats = [
-  { n: apps.length, label: "Apps" },
-  { n: live, label: "Live now" },
-  { n: posts.length, label: "Posts" },
-];
 ---
 <Base>
   <!-- Hero -->
@@ -35,16 +29,6 @@ const stats = [
         <LogoMark size={106} id="avatar" />
       </div>
     </div>
-  </section>
-
-  <!-- Stats -->
-  <section aria-label="At a glance" class="mt-16 grid grid-cols-3 gap-3 sm:mt-24 sm:gap-5">
-    {stats.map((s) => (
-      <div class="card px-4 sm:p-6">
-        <div class="font-display text-stat tabular-nums">{s.n}</div>
-        <div class="mt-1 text-small text-muted">{s.label}</div>
-      </div>
-    ))}
   </section>
 
   <!-- Apps -->
