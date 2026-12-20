@@ -52,7 +52,7 @@ export const apps: App[] = [
     host: "android app",
     url: undefined, // TODO: Play Store or project link
     description: "My personal AI assistant for Android.",
-    status: "building",
+    status: "live",
     span: 6,
   },
   {
