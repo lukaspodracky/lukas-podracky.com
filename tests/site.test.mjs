@@ -92,7 +92,7 @@ test("articles use the design system's text style", () => {
 });
 
 // Runs the real theme script with a minimal stand-in for the browser.
-function runTheme(saved) {
+function runTheme(saved, { hostname = "localhost", cookie = "" } = {}) {
   const store = { "luk-theme": saved };
   const on = {};
   const listen = (type, run) => (on[type] = run);
@@ -101,12 +101,30 @@ function runTheme(saved) {
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     localStorage: { getItem: (key) => store[key] ?? null, setItem: (key, value) => (store[key] = value) },
     getComputedStyle: () => ({ getPropertyValue: () => "#000000" }),
-    document: { documentElement: root, querySelector: () => null, querySelectorAll: () => [], addEventListener: listen },
+    location: { hostname },
+    document: { cookie, documentElement: root, querySelector: () => null, querySelectorAll: () => [], addEventListener: listen },
     addEventListener: listen,
   };
   runInNewContext(read("src/styles/luk/theme.js"), window);
-  return { store, on, root };
+  return { store, on, root, document: window.document };
 }
+
+test("the theme chosen in another app counts here, over an older choice", () => {
+  const page = runTheme("light", { hostname: "lukas-podracky.com", cookie: "other=1; luk-theme=dark" });
+  assert.equal(page.root.dataset.theme, "dark");
+  assert.equal(page.store["luk-theme"], "dark");
+});
+
+test("an older choice is shared with the other apps", () => {
+  const page = runTheme("dark", { hostname: "draw.lukas-podracky.com" });
+  assert.match(page.document.cookie, /^luk-theme=dark; Domain=lukas-podracky\.com; Path=\/;.*Secure$/);
+});
+
+test("other addresses get no cookie", () => {
+  for (const hostname of ["localhost", "evil-lukas-podracky.com"]) {
+    assert.equal(runTheme("dark", { hostname }).document.cookie, "", hostname);
+  }
+});
 
 test("a page brought back by the Back button takes the newly chosen theme", () => {
   const page = runTheme("light");
