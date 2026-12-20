@@ -134,3 +134,10 @@ test("home: the research-po card opens the app and is still marked as locked", (
   assert.ok(card, "no link");
   assert.match(card[0], /Locked/);
 });
+
+test("home: the weather card opens the app and is marked as live", () => {
+  const card = home.match(/<a [^>]*href="https:\/\/weather\.lukas-podracky\.com"[^>]*>[\s\S]*?<\/a>/);
+  assert.ok(card, "no link");
+  assert.match(card[0], /Weather Data Analysis/);
+  assert.match(card[0], /Live/);
+});

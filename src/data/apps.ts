@@ -51,6 +51,15 @@ export const apps: App[] = [
     status: "building",
     span: 6,
   },
+  {
+    name: "Weather Data Analysis",
+    wordmark: false,
+    host: "weather.lukas-podracky.com",
+    url: "https://weather.lukas-podracky.com",
+    description: "Weather in Slovak towns, and how good the forecasts are.",
+    status: "live",
+    span: 12,
+  },
 ];
 
 export const statusLabel: Record<AppStatus, string> = {
