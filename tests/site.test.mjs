@@ -68,7 +68,7 @@ test("the browser tab icon is the lp mark and works on dark tabs", () => {
 });
 
 test("home page has the approved sections and labels", () => {
-  for (const text of ["01 / Apps", "02 / Writing", "Locked"]) assert.ok(home.includes(text), text);
+  for (const text of ["01 / Apps", "02 / Writing", "Password needed"]) assert.ok(home.includes(text), text);
   assert.doesNotMatch(home, /Password protected/);
 });
 
@@ -147,11 +147,14 @@ test("long words wrap and focus stays visible in high-contrast mode", () => {
   assert.match(source, /:focus-visible \{[^}]*outline-hidden/);
 });
 
-test("home: the research-po card opens the app and is still marked as locked", () => {
-  const card = home.match(/<a [^>]*href="https:\/\/research\.lukas-podracky\.com"[^>]*>[\s\S]*?<\/a>/);
-  assert.ok(card, "no link");
-  assert.match(card[0], /Locked/);
-});
+for (const [name, host] of [["research-po", "research"], ["luk-draw", "draw"]]) {
+  test(`home: the ${name} card opens the app and says it needs a password`, () => {
+    const card = home.match(new RegExp(`<a [^>]*href="https://${host}\\.lukas-podracky\\.com"[^>]*>[\\s\\S]*?</a>`));
+    assert.ok(card, "no link");
+    assert.match(card[0], /Password needed/);
+    assert.doesNotMatch(card[0], /Live/);
+  });
+}
 
 test("home: the weather card opens the app and is marked as live", () => {
   const card = home.match(/<a [^>]*href="https:\/\/weather\.lukas-podracky\.com"[^>]*>[\s\S]*?<\/a>/);

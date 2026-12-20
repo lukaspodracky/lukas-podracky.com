@@ -21,7 +21,7 @@ export const apps: App[] = [
     host: "draw.lukas-podracky.com",
     url: "https://draw.lukas-podracky.com",
     description: "A hand-drawn whiteboard for sketching ideas fast.",
-    status: "live",
+    status: "private",
     span: 8,
   },
   {
@@ -64,6 +64,6 @@ export const apps: App[] = [
 
 export const statusLabel: Record<AppStatus, string> = {
   live: "Live",
-  private: "Locked",
+  private: "Password needed",
   building: "In progress",
 };
