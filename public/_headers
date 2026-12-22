@@ -1,0 +1,9 @@
+# Security headers for every page. Cloudflare reads this file when the site is deployed.
+# script-src lists the hash of each inline script. `npm test` fails with the right value when one changes.
+# Styles may be inline: Astro and the code highlighting in blog posts write them into the page.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-0s2tREQXJaqSGGMpLw3PRsT9C730wJsekUxAcl+N9Rg=' 'sha256-dxBEtRcOOVVrqtsjaznoysdX8/bVFyFSLrmkrhdr10Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

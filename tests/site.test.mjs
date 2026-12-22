@@ -1,5 +1,6 @@
 // Checks on the source and the built site. Run with `npm test`, which builds first.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -168,4 +169,14 @@ test("home: luk-draw and luk-ai show their logo, the other cards have none", () 
   assert.deepEqual(logos.map((m) => [m[1], m[2]]), [["/logos/luk-draw.webp", "draw"], ["/logos/luk-ai.webp", "ai"]]);
   assert.equal(home.match(/\/logos\//g).length, 2);
   for (const [, src] of logos) assert.ok(readFileSync(join(root, "dist", src)).length > 0, src);
+});
+
+test("the security policy allows every inline script and no others", () => {
+  const policy = read("dist/_headers").match(/^ +Content-Security-Policy: (.+)$/m)[1];
+  const allowed = policy.match(/script-src ([^;]+)/)[1].split(" ").filter((source) => source.startsWith("'sha256-"));
+  const used = new Set();
+  for (const [, html] of pages)
+    for (const [, attributes, code] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))
+      if (!/\ssrc=/.test(attributes)) used.add(`'sha256-${createHash("sha256").update(code).digest("base64")}'`);
+  assert.deepEqual(allowed.sort(), [...used].sort());
 });
